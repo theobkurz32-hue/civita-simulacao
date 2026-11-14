@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1119" />
+  <meta name="description" content="CÍVITA: vinte personagens, uma comunidade virtual, um universo que registra as consequências de cada intervenção." />
+  <title>CÍVITA — Sociedade Sintética</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon"><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="brand-core"></span></div>
+      <div><h1>CÍVITA<span class="brand-dot">.</span></h1><small>SIMULAÇÃO SOCIAL PERSISTENTE</small></div>
+    </div>
+    <div class="topcenter"><span class="live-dot"></span><span class="server-label" id="runtime-label">MOTOR LOCAL ATIVO</span><span class="top-separator"></span><span id="datetime">Dia 01 · 08:30</span><button id="pause-btn" class="small-icon" title="Pausar / retomar">Ⅱ</button><button id="speed-btn" class="speed">1×</button></div>
+    <div class="topactions"><button id="export-btn" class="icon-button" title="Exportar universo">⇩<span class="desktop-label"> Exportar</span></button><button id="import-btn" class="icon-button" title="Importar universo">⇧<span class="desktop-label"> Importar</span></button><button id="settings-btn" class="icon-button" title="Configurações">⚙</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="side-section"><div class="section-heading"><div><span class="eyebrow">POPULAÇÃO</span><h2>Habitantes <span class="count">20</span></h2></div><span class="mini-status">● EM ATIVIDADE</span></div>
+      <div class="search-wrap"><span>⌕</span><input id="search-people" type="search" placeholder="Localizar pessoa..." autocomplete="off" aria-label="Buscar personagem" /></div>
+      <div class="filter-row"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="M">Masculinos</button><button class="filter" data-filter="F">Femininos</button></div></div>
+      <div id="roster" class="roster" aria-label="Lista de personagens"></div>
+      <div class="company-summary">
+        <div class="eyebrow">EMPRESA · OPERAÇÃO</div>
+        <div class="cash-row"><span>Caixa da empresa</span><strong id="cash">R$ 200.000</strong></div>
+        <div class="small-meter"><div id="productivity-meter"></div></div>
+        <div class="company-small"><span>Produtividade</span><span id="productivity">57%</span></div>
+        <button class="company-more" id="company-btn">Ver projetos e equipe <span>↗</span></button>
+      </div>
+    </aside>
+    <section class="scene-col">
+      <div class="scene-header">
+        <div><span class="eyebrow">VISUALIZAÇÃO DE MUNDO</span><h2>A Casa <span class="scene-sub">/ visão geral</span></h2></div>
+        <div class="scene-pills"><span class="scene-pill"><span class="signal">◉</span> 20 entidades</span><span class="scene-pill" id="weather">☀ Ensolarado</span></div>
+      </div>
+      <div class="map-scroller"><div class="house-map" id="house-map"><div class="map-gradient"></div><div class="room-grid" id="room-grid"></div><div class="entity-layer" id="entity-layer"></div><div class="world-notice" id="world-notice">O mundo observa e reage.</div></div></div>
+      <div class="map-bottom"><span><span class="legend-dot legend-green"></span> Convivendo</span><span><span class="legend-dot legend-blue"></span> Trabalhando</span><span><span class="legend-dot legend-orange"></span> Sob tensão</span><span class="map-hint">Seleciona uma pessoa para investigar sua vida</span></div>
+      <div class="timeline-header"><span class="eyebrow">ACONTECIMENTOS EM TEMPO REAL</span><div class="timeline-toggle"><button class="feed-filter active" data-feed="all">Todos</button><button class="feed-filter" data-feed="speech">Conversas</button><button class="feed-filter" data-feed="god">Intervenções</button></div></div>
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+    </section>
+    <aside class="inspector">
+      <div class="inspect-title"><span class="eyebrow">PAINEL DE OBSERVAÇÃO</span><span class="inspect-dot">● MONITORANDO</span></div>
+      <div id="inspector-content" class="inspect-body"></div>
+    </aside>
+  </main>
+  <footer class="command-dock"><div class="command-topline"><div class="command-heading"><span class="command-spark">✦</span><b>Controle do Universo</b><span class="command-caption">Tuas intervenções têm consequências</span></div><span class="command-counter" id="command-counter">0 INTERVENÇÕES</span></div>
+    <form id="command-form" class="command-form"><span class="prompt-symbol">›</span><input id="command-input" required autocomplete="off" maxlength="600" placeholder="Escreve uma ordem, cria um evento, altera o mundo..." aria-label="Comando para o universo" /><button type="submit" id="send-command">EXECUTAR <span>↗</span></button></form>
+    <div class="suggestions" id="suggestions"><span class="quick-label">EXPERIMENTA</span><button data-command="Crie uma festa na sala">Criar uma festa</button><button data-command="Faça Dante conversar com Helena">Provocar um diálogo</button><button data-command="Mude o humor de Bianca para irritada">Alterar emoções</button><button data-command="Avance 2 horas">Avançar o tempo</button></div>
+  </footer>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Configurações CÍVITA"><div class="modal-card"><div class="modal-head"><h2 id="modal-title">Configurações</h2><button class="close-modal" id="close-modal">×</button></div><div id="modal-content" class="modal-content"></div></div></div>
+<input type="file" accept="application/json,.json" id="import-file" hidden />
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

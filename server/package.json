@@ -1,0 +1,9 @@
+{
+  "name": "civita-ai-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend de IA opcional para a simulação CÍVITA",
+  "type": "module",
+  "scripts": {"start": "node server.mjs"},
+  "engines": {"node": ">=22"}
+}

@@ -7,12 +7,14 @@
   <meta name="description" content="CÍVITA: vinte personagens, uma comunidade virtual, um universo que registra as consequências de cada intervenção." />
   <title>CÍVITA — Sociedade Sintética</title>
   <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./appearance.css" />
+  <link rel="stylesheet" href="./social.css" />
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand"><div class="brand-icon"><span class="orbit orbit-1"></span><span class="orbit orbit-2"></span><span class="brand-core"></span></div>
-      <div><h1>CÍVITA<span class="brand-dot">.</span></h1><small>SIMULAÇÃO SOCIAL PERSISTENTE</small></div>
+      <div><h1>CÍVITA<span class="brand-dot">.</span></h1><small>VIDAS QUE SE ENTRELAÇAM</small></div>
     </div>
     <div class="topcenter"><span class="live-dot"></span><span class="server-label" id="runtime-label">MOTOR LOCAL ATIVO</span><span class="top-separator"></span><span id="datetime">Dia 01 · 08:30</span><button id="pause-btn" class="small-icon" title="Pausar / retomar">Ⅱ</button><button id="speed-btn" class="speed">1×</button></div>
     <div class="topactions"><button id="export-btn" class="icon-button" title="Exportar universo">⇩<span class="desktop-label"> Exportar</span></button><button id="import-btn" class="icon-button" title="Importar universo">⇧<span class="desktop-label"> Importar</span></button><button id="settings-btn" class="icon-button" title="Configurações">⚙</button></div>
@@ -33,13 +35,40 @@
     </aside>
     <section class="scene-col">
       <div class="scene-header">
-        <div><span class="eyebrow">VISUALIZAÇÃO DE MUNDO</span><h2>A Casa <span class="scene-sub">/ visão geral</span></h2></div>
-        <div class="scene-pills"><span class="scene-pill"><span class="signal">◉</span> 20 entidades</span><span class="scene-pill" id="weather">☀ Ensolarado</span></div>
+        <div><span class="eyebrow">UM LUGAR, VINTE HISTÓRIAS</span><h2>A Casa <span class="scene-sub">/ vida em comum</span></h2></div>
+        <div class="scene-pills"><span class="scene-pill"><span class="signal">◉</span> 20 habitantes</span><span class="scene-pill" id="weather">☀ Ensolarado</span></div>
       </div>
       <div class="map-scroller"><div class="house-map" id="house-map"><div class="map-gradient"></div><div class="room-grid" id="room-grid"></div><div class="entity-layer" id="entity-layer"></div><div class="world-notice" id="world-notice">O mundo observa e reage.</div></div></div>
       <div class="map-bottom"><span><span class="legend-dot legend-green"></span> Convivendo</span><span><span class="legend-dot legend-blue"></span> Trabalhando</span><span><span class="legend-dot legend-orange"></span> Sob tensão</span><span class="map-hint">Seleciona uma pessoa para investigar sua vida</span></div>
-      <div class="timeline-header"><span class="eyebrow">ACONTECIMENTOS EM TEMPO REAL</span><div class="timeline-toggle"><button class="feed-filter active" data-feed="all">Todos</button><button class="feed-filter" data-feed="speech">Conversas</button><button class="feed-filter" data-feed="god">Intervenções</button></div></div>
-      <div id="timeline" class="timeline" aria-live="polite"></div>
+      <section class="social-world" aria-label="Vida social da casa">
+        <nav class="world-tabs" aria-label="Explorar a comunidade">
+          <button class="world-tab active" data-view="conversations" aria-pressed="true">Conversas <span id="conversation-count">0</span></button>
+          <button class="world-tab" data-view="story" aria-pressed="false">História & memória</button>
+          <button class="world-tab" data-view="groups" aria-pressed="false">Círculos sociais <span id="group-count">0</span></button>
+        </nav>
+        <div id="conversations-view" class="world-view">
+          <div class="conversation-toolbar"><div><span class="eyebrow">VOZES DA CASA</span><p>Todo encontro tem um motivo.</p></div><button id="new-conversation" class="accent-button">＋ Iniciar encontro</button></div>
+          <div class="conversation-filters">
+            <label>Pessoa<select id="conversation-person"><option value="">Todos os habitantes</option></select></label>
+            <label>Círculo<select id="conversation-group"><option value="">Todos os círculos</option></select></label>
+            <label>Ambiente<select id="conversation-room"><option value="">Todos os ambientes</option></select></label>
+            <label>Assunto<input id="conversation-search" type="search" placeholder="Buscar uma conversa…" /></label>
+          </div>
+          <div class="conversation-workspace">
+            <div id="conversation-list" class="conversation-list" aria-label="Conversas da comunidade"></div>
+            <section class="conversation-thread" aria-label="Histórico da conversa">
+              <div id="thread-header" class="thread-header"></div>
+              <div id="thread-messages" class="thread-messages" tabindex="0" aria-label="Mensagens em ordem cronológica"></div>
+              <button id="unread-messages" class="unread-messages" hidden>Novas mensagens ↓</button>
+              <div id="thread-actions" class="thread-actions"></div>
+              <form id="chat-form" class="thread-composer" hidden><label for="chat-input" id="chat-label">Sua mensagem</label><div><textarea id="chat-input" placeholder="Escreva para continuar a conversa…" maxlength="500" required rows="2"></textarea><button type="submit" id="chat-submit" class="accent-button">Enviar ↗</button></div></form>
+            </section>
+          </div>
+        </div>
+        <div id="story-view" class="world-view" hidden></div>
+        <div id="groups-view" class="world-view" hidden></div>
+      </section>
+      <details class="world-journal"><summary>Diário de acontecimentos <span>Intervenções, deslocamentos e consequências</span></summary><div class="timeline-header"><span class="eyebrow">O QUE MUDA NA CASA</span><div class="timeline-toggle"><button class="feed-filter active" data-feed="all">Todos</button><button class="feed-filter" data-feed="speech">Falas</button><button class="feed-filter" data-feed="god">Intervenções</button></div></div><div id="timeline" class="timeline"></div></details>
     </section>
     <aside class="inspector">
       <div class="inspect-title"><span class="eyebrow">PAINEL DE OBSERVAÇÃO</span><span class="inspect-dot">● MONITORANDO</span></div>
@@ -54,6 +83,7 @@
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Configurações CÍVITA"><div class="modal-card"><div class="modal-head"><h2 id="modal-title">Configurações</h2><button class="close-modal" id="close-modal">×</button></div><div id="modal-content" class="modal-content"></div></div></div>
 <input type="file" accept="application/json,.json" id="import-file" hidden />
 <div class="toast" id="toast" role="status"></div>
+<div id="live-status" class="sr-only" aria-live="polite"></div>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

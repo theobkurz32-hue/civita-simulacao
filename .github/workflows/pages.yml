@@ -28,7 +28,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir _site
-          cp index.html style.css app.js engine.js personas.js .nojekyll _site/
+          cp index.html *.css *.js .nojekyll _site/
+          cp -R assets _site/assets
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
